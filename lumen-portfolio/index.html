@@ -683,13 +683,13 @@
                 class="px-3 py-1 border border-emerald-600/30 bg-emerald-500/10 text-emerald-700 text-[10px] font-mono uppercase tracking-widest">
                 Windows 10 / 11 · x64
               </span>
-              <span class="text-xs font-mono text-zinc-400">v1.1.0 · ~2–4 MB</span>
+              <span class="text-xs font-mono text-zinc-400">v1.1.0 · 1.70 MB (.msi)</span>
             </div>
             <h3 class="text-2xl font-bold tracking-tight mb-3 text-zinc-900">
               Windows Installer
             </h3>
             <p class="text-sm text-zinc-500 leading-relaxed mb-6">
-              Lightweight NSIS (<code class="font-mono text-zinc-800">.exe</code>) &amp; MSI installer with native
+              Lightweight MSI &amp; NSIS (<code class="font-mono text-zinc-800">.exe</code>) installers with native
               WebView2 runtime, GPU probing, and Vulkan NCNN upscaling.
             </p>
 
@@ -700,20 +700,27 @@
               </li>
               <li class="flex items-center justify-between">
                 <span>Package Format</span>
-                <span class="font-mono font-semibold text-zinc-900">NSIS .exe / .msi</span>
+                <span class="font-mono font-semibold text-zinc-900">MSI / NSIS .exe</span>
               </li>
               <li class="flex items-center justify-between">
                 <span>Installer Size</span>
-                <span class="font-mono font-semibold text-emerald-700">~2–4 MB (CI Release)</span>
+                <span class="font-mono font-semibold text-emerald-700">1.70 MB (.msi)</span>
               </li>
             </ul>
           </div>
 
-          <a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer"
-            class="w-full py-3.5 px-6 bg-zinc-900 hover:bg-emerald-600 text-white transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            Download for Windows (.exe)
-          </a>
+          <div class="space-y-2.5">
+            <a href="/downloads/IVINI_1.1.0_x64_en-US.msi" download="IVINI_1.1.0_x64_en-US.msi"
+              class="w-full py-3.5 px-6 bg-zinc-900 hover:bg-emerald-600 text-white transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download for Windows (.msi)
+            </a>
+            <a href="https://github.com/THARUUX/ivini/releases/download/v1.1.0/IVINI_1.1.0_x64-setup.exe" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 border border-black/15 hover:border-emerald-600 text-zinc-700 hover:text-emerald-700 transition-colors font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2">
+              NSIS Setup (.exe) on GitHub
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
         </div>
 
         <!-- OS 3: macOS -->
