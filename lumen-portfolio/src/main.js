@@ -11,7 +11,9 @@ const lenis = new Lenis({
 });
 
 function raf(time) {
-  lenis.raf(time);
+  if (!document.hidden) {
+    lenis.raf(time);
+  }
   requestAnimationFrame(raf);
 }
 requestAnimationFrame(raf);
@@ -46,9 +48,16 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Initialize Lucide icons if loaded from CDN
-if (window.lucide && typeof window.lucide.createIcons === 'function') {
-  window.lucide.createIcons();
+// Initialize Lucide icons once deferred script is ready
+function initLucideIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initLucideIcons);
+} else {
+  initLucideIcons();
 }
 
 // Interactive Sample Before/After Comparison Slider & Switcher
@@ -85,13 +94,31 @@ if (window.lucide && typeof window.lucide.createIcons === 'function') {
   };
 
   let dragging = false;
+  let currentPct = 50;
+
+  function applyPercent(pct) {
+    currentPct = Math.max(0, Math.min(100, pct));
+    rawClip.style.clipPath = `inset(0 ${100 - currentPct}% 0 0)`;
+    sliderLine.style.left = `${currentPct}%`;
+    box.setAttribute('aria-valuenow', String(Math.round(currentPct)));
+  }
 
   function setPosition(clientX) {
     const rect = box.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / (rect.width || 1)) * 100));
-    rawClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    sliderLine.style.left = `${pct}%`;
+    const pct = ((clientX - rect.left) / (rect.width || 1)) * 100;
+    applyPercent(pct);
   }
+
+  box.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 3;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      applyPercent(currentPct - step);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      applyPercent(currentPct + step);
+    }
+  });
 
   box.addEventListener('mousedown', (e) => {
     dragging = true;

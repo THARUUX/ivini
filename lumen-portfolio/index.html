@@ -133,8 +133,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -387,14 +387,20 @@
         <!-- Interactive Comparison Slider -->
         <div class="lg:col-span-7 p-6 md:p-10 bg-zinc-950 flex flex-col gap-4">
           <div id="sample-compare-box"
-            class="relative w-full h-[460px] md:h-[540px] overflow-hidden select-none bg-zinc-900 border border-white/10 cursor-ew-resize">
+            tabindex="0"
+            role="slider"
+            aria-label="Before and after comparison slider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+            class="relative w-full h-[460px] md:h-[540px] overflow-hidden select-none touch-pan-y bg-zinc-900 border border-white/10 cursor-ew-resize focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
             <!-- 4x Upscaled (Right) -->
-            <img id="sample-upscaled-img" src="/samples/bmw-4x.webp" alt="4x Upscaled Output"
+            <img id="sample-upscaled-img" src="/samples/bmw-4x.webp" alt="4x Upscaled Output" decoding="async"
               class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
             <!-- Raw Original (Left Clipped) -->
             <div id="sample-raw-clip" class="absolute inset-0 overflow-hidden pointer-events-none"
               style="clip-path: inset(0 50% 0 0)">
-              <img id="sample-raw-img" src="/samples/bmw-raw.webp" alt="Raw Original Input"
+              <img id="sample-raw-img" src="/samples/bmw-raw.webp" alt="Raw Original Input" decoding="async"
                 class="absolute inset-0 w-full h-full object-cover" />
             </div>
 
@@ -442,7 +448,7 @@
           <div class="grid grid-cols-2 gap-4">
             <div class="bg-white border border-black/10 p-3">
               <div class="h-44 bg-zinc-900 overflow-hidden mb-2">
-                <img id="sample-thumb-raw" src="/samples/bmw-raw.webp" alt="Raw thumbnail"
+                <img id="sample-thumb-raw" src="/samples/bmw-raw.webp" alt="Raw thumbnail" loading="lazy" decoding="async"
                   class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-zinc-900">Raw Original</p>
@@ -450,7 +456,7 @@
             </div>
             <div class="bg-white border border-emerald-500/40 p-3">
               <div class="h-44 bg-zinc-900 overflow-hidden mb-2">
-                <img id="sample-thumb-4x" src="/samples/bmw-4x.webp" alt="4x Upscaled thumbnail"
+                <img id="sample-thumb-4x" src="/samples/bmw-4x.webp" alt="4x Upscaled thumbnail" loading="lazy" decoding="async"
                   class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-emerald-700">IVINI 4x Upscaled</p>
@@ -515,7 +521,7 @@
 
         <!-- Right Visual -->
         <div class="relative h-[460px] md:h-auto overflow-hidden bg-zinc-950 flex items-center justify-center p-8">
-          <img src="/generated/pipeline-engine.jpg" alt="Hardware accelerated neural pipeline"
+          <img src="/generated/pipeline-engine.webp" alt="Hardware accelerated neural pipeline" loading="lazy" decoding="async"
             class="absolute inset-0 w-full h-full object-cover opacity-55" />
           <div class="relative z-10 max-w-sm p-6 backdrop-blur-xl bg-black/75 border border-white/15 text-white">
             <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 block mb-2">
@@ -756,7 +762,7 @@
             </ul>
           </div>
 
-          <a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/THARUUX/ivini/releases/download/v1.1.0/IVINI_1.1.0_universal.dmg" target="_blank" rel="noopener noreferrer"
             class="w-full py-3.5 px-6 border border-black/20 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 text-zinc-900">
             <i data-lucide="download" class="w-4 h-4"></i>
             Download for macOS (.dmg)
@@ -945,47 +951,105 @@
     </section>
 
     <!-- Footer -->
-    <section id="contact" class="overflow-hidden pt-20 pb-10 relative border-t border-black/10 bg-zinc-50">
-      <div
-        class="md:px-12 flex flex-col md:flex-row z-10 mb-12 pr-6 pl-6 relative gap-8 items-start md:items-end justify-between">
-        <div class="flex items-center gap-6">
-          <div class="w-11 h-11 rounded-full border flex items-center justify-center border-zinc-900 bg-zinc-900 p-2">
-            <img src="/ivini-icon.png" alt="IVINI Icon" class="w-full h-full object-contain" />
+    <footer id="contact" class="border-t border-black/10 bg-white text-zinc-900">
+      <!-- Giant Wordmark -->
+      <div class="px-6 md:px-12 py-10 md:py-16 overflow-hidden flex items-center justify-center">
+        <span class="font-venus text-[18vw] md:text-[14vw] leading-[0.88] font-bold tracking-tight text-zinc-950 select-none text-center">
+          IVINI
+        </span>
+      </div>
+
+      <!-- Divided Middle Grid -->
+      <div class="border-t border-black/10 grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Newsletter / Updates -->
+        <div class="lg:col-span-3 px-6 md:px-10 py-10 border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-between gap-8">
+          <div>
+            <p class="text-xs font-mono text-zinc-900 mb-6">Release Updates</p>
+            <form
+              onsubmit="event.preventDefault(); const msg = this.nextElementSibling; msg.classList.remove('hidden'); this.reset();"
+              class="flex items-center border-b border-black/20 focus-within:border-emerald-600 transition-colors pb-2 gap-2">
+              <input
+                type="email"
+                required
+                placeholder="you@domain.com"
+                aria-label="Email for release updates"
+                class="w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none font-mono"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                class="text-zinc-700 hover:text-emerald-600 transition-colors shrink-0">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+            <p class="hidden text-[10px] font-mono text-emerald-600 mt-2">Thanks — you're on the v1.x release list.</p>
+            <p class="text-[9px] font-mono uppercase tracking-widest text-zinc-400 mt-3">
+              Zero spam · Release alerts only
+            </p>
           </div>
-          <span class="font-venus text-sm tracking-widest text-zinc-800">IVINI STUDIO</span>
-        </div>
 
-        <div class="flex items-center gap-4">
-          <p class="text-xs font-semibold text-zinc-600">
-            Built by
-            <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer"
-              class="text-emerald-600 hover:underline">
-              THARUUX
+          <div class="flex items-center gap-4 text-zinc-700">
+            <a href="https://github.com/THARUUX/ivini" target="_blank" rel="noopener noreferrer" aria-label="IVINI GitHub"
+              class="hover:text-emerald-600 transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
             </a>
-          </p>
-          <a href="https://github.com/THARUUX/ivini" target="_blank" rel="noopener noreferrer" aria-label="IVINI GitHub"
-            class="w-9 h-9 rounded-full flex items-center justify-center transition-colors bg-black/5 hover:bg-black hover:text-white">
-            <i data-lucide="github" class="w-4 h-4"></i>
-          </a>
-          <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer" aria-label="THARUUX Website"
-            class="w-9 h-9 rounded-full flex items-center justify-center transition-colors bg-black/5 hover:bg-emerald-600 hover:text-white">
-            <i data-lucide="globe" class="w-4 h-4"></i>
-          </a>
+            <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer" aria-label="THARUUX Website"
+              class="hover:text-emerald-600 transition-colors">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: 4-Column Navigation -->
+        <div class="lg:col-span-9 px-6 md:px-12 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 md:gap-12">
+          <div>
+            <p class="text-xs font-mono text-zinc-900 mb-5">Studio</p>
+            <ul class="space-y-2.5 text-xs text-zinc-500">
+              <li><a href="#samples" class="hover:text-emerald-600 transition-colors">Raw vs 4x Samples</a></li>
+              <li><a href="#pipeline" class="hover:text-emerald-600 transition-colors">Dual Engine</a></li>
+              <li><a href="#models" class="hover:text-emerald-600 transition-colors">AI Models</a></li>
+              <li><a href="#faq" class="hover:text-emerald-600 transition-colors">FAQ &amp; Privacy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-mono text-zinc-900 mb-5">Capabilities</p>
+            <ul class="space-y-2.5 text-xs text-zinc-500">
+              <li><a href="#pipeline" class="hover:text-emerald-600 transition-colors">2x–8x NCNN Vulkan</a></li>
+              <li><a href="#pipeline" class="hover:text-emerald-600 transition-colors">LaMa Outpainting</a></li>
+              <li><a href="#samples" class="hover:text-emerald-600 transition-colors">2.5x Optical Loupe</a></li>
+              <li><a href="#pipeline" class="hover:text-emerald-600 transition-colors">Hardware Advisor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-mono text-zinc-900 mb-5">Downloads</p>
+            <ul class="space-y-2.5 text-xs text-zinc-500">
+              <li><a href="/downloads/IVINI_1.1.0_amd64.deb" download="IVINI_1.1.0_amd64.deb" class="hover:text-emerald-600 transition-colors">Linux (.deb)</a></li>
+              <li><a href="/downloads/IVINI_1.1.0_x64_en-US.msi" download="IVINI_1.1.0_x64_en-US.msi" class="hover:text-emerald-600 transition-colors">Windows (.msi)</a></li>
+              <li><a href="https://github.com/THARUUX/ivini/releases/download/v1.1.0/IVINI_1.1.0_universal.dmg" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">macOS (.dmg)</a></li>
+              <li><a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">All Releases</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-xs font-mono text-zinc-900 mb-5">Support</p>
+            <ul class="space-y-2.5 text-xs text-zinc-500">
+              <li><a href="/privacy.html" class="hover:text-emerald-600 transition-colors">Privacy Policy</a></li>
+              <li><a href="#sponsor" class="hover:text-emerald-600 transition-colors">Sponsor Project</a></li>
+              <li><a href="https://github.com/THARUUX/ivini/issues" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">Report an Issue</a></li>
+              <li><a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">THARUUX Studio</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div
-        class="md:px-12 border-t pt-8 pr-6 pl-6 border-black/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-        <p>© 2026 IVINI Studio · ivini.tharuux.lk</p>
-        <div class="flex items-center gap-6">
-          <a href="#samples" class="hover:text-emerald-600 transition-colors">Samples</a>
-          <a href="#download" class="hover:text-emerald-600 transition-colors">Download</a>
-          <a href="#faq" class="hover:text-emerald-600 transition-colors">FAQ</a>
-          <a href="/privacy.html" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
-          <a href="#sponsor" class="hover:text-emerald-600 transition-colors">Sponsor</a>
-        </div>
+      <!-- Bottom Copyright Bar -->
+      <div class="border-t border-black/10 px-6 md:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+        <p>COPYRIGHT IVINI · THARUUX 2026</p>
+        <p>ivini.tharuux.lk</p>
       </div>
-    </section>
+    </footer>
   </main>
 
   <script type="module" src="/src/main.js"></script>
