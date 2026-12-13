@@ -1,0 +1,28 @@
+[package]
+name = "ivini"
+version = "1.1.0"
+description = "IVINI Studio — AI Image Upscaler & Expander"
+authors = ["THARUUX"]
+edition = "2021"
+
+[lib]
+name = "ivini_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false, features = ["fast"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+

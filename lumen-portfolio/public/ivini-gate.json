@@ -1,0 +1,12 @@
+{
+  "appId": "com.ivini.studio",
+  "securityKey": "IVINI-FREE-2026-V1",
+  "minVersion": "1.1.0",
+  "latestVersion": "1.1.0",
+  "status": "active",
+  "licenseMode": "free",
+  "message": "IVINI Studio verified and active.",
+  "downloadUrl": "https://ivini.tharuux.lk/#download",
+  "issuedAt": 1797131754,
+  "signature": "PHsoB/SLsUbufvO1AQhM2Rjl4C9SjnYEsqDAzIh8NrGd/1Cso3BNddeRxf5kdnXXIXObca5G0+d8bgdkkEjiBQ=="
+}

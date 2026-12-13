@@ -1,0 +1,41 @@
+name: ivini
+base: core24
+version: '1.1.0'
+title: IVINI Studio
+summary: IVINI AI Image Studio - Super Resolution & Expansion
+description: |
+  Ultra-fast local AI Super-Resolution & Neural Outpainting powered by
+  NCNN Vulkan and LaMa ONNX. Zero cloud bloat.
+license: MIT
+contact: https://tharuux.lk
+website: https://ivini.tharuux.lk
+source-code: https://github.com/THARUUX/ivini
+issues: https://github.com/THARUUX/ivini/issues
+icon: snap/gui/icon.png
+grade: stable
+confinement: strict
+
+apps:
+  ivini:
+    command: usr/bin/ivini
+    desktop: usr/share/applications/IVINI.desktop
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - opengl
+      - x11
+      - wayland
+      - desktop
+      - desktop-legacy
+
+parts:
+  ivini:
+    plugin: dump
+    source: src-tauri/target/release/bundle/deb/IVINI_1.1.0_amd64.deb
+    source-type: deb
+    stage-packages:
+      - curl
+    override-build: |
+      craftctl default
+      sed -i 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' "$CRAFT_PART_INSTALL/usr/share/applications/IVINI.desktop"

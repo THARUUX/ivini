@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+lumen-portfolio/node_modules/
+lumen-portfolio/dist/
+secrets/
+*.pem
+.env
+.env.*
+*.snap
+*.snap

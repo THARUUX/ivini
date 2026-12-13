@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy | IVINI Studio</title>
+    <meta
+      name="description"
+      content="Privacy Policy for IVINI Studio (ivini.tharuux.lk). 100% local AI image upscaling and outpainting — zero cloud image uploads, zero tracking, and minimal Ed25519 release verification."
+    />
+    <link rel="canonical" href="https://ivini.tharuux.lk/privacy.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#10b981" />
+    <link rel="icon" type="image/png" href="/ivini-icon.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: 'Venus Rising';
+        src: url('/fonts/venus_rising.otf') format('opentype');
+        font-display: swap;
+      }
+      body { font-family: 'Inter', sans-serif; }
+      h1, h2, .font-venus { font-family: 'Venus Rising', 'Inter', sans-serif; letter-spacing: -0.02em; }
+      .font-mono { font-family: 'Space Grotesk', monospace; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-zinc-50 text-zinc-900 selection:bg-emerald-500 selection:text-white">
+    <nav class="flex md:px-12 border-b py-4 px-6 items-center justify-between border-black/10 bg-zinc-50/90 backdrop-blur-md sticky top-0 z-40">
+      <a href="/" class="inline-flex items-center gap-3">
+        <img src="/ivini-logo.png" alt="IVINI Studio" class="h-6 w-auto object-contain" />
+        <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-black/10 text-zinc-500">Privacy</span>
+      </a>
+      <a href="/" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-zinc-900 text-white hover:bg-emerald-600 transition-colors">
+        Back to Home
+      </a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-16">
+      <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 mb-3">
+        Effective Date: December 13, 2026 · IVINI Studio (ivini.tharuux.lk)
+      </p>
+      <h1 class="text-3xl md:text-5xl font-bold uppercase text-zinc-900 mb-6">
+        Privacy Policy
+      </h1>
+      <p class="text-base text-zinc-600 leading-relaxed mb-10">
+        IVINI Studio is engineered as a <strong>local-first</strong> AI image upscaler and neural canvas expander. Your images, creative work, and hardware details stay on your device.
+      </p>
+
+      <div class="space-y-8 border-t border-black/10 pt-10">
+        <section>
+          <h2 class="text-xl font-bold uppercase text-zinc-900 mb-2">1. Zero Cloud Image Uploads</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            All 2x, 4x, and 8x super-resolution (NCNN Vulkan) and LaMa ONNX canvas expansion run 100% locally on your CPU and GPU. IVINI Studio never uploads, stores, inspects, or trains on your photos or generated outputs.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold uppercase text-zinc-900 mb-2">2. Release Security Verification</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            When the desktop application starts, it performs a lightweight HTTPS GET request to <code class="font-mono text-zinc-800">https://ivini.tharuux.lk/ivini-gate.json</code> to verify the Ed25519 release signature, security key, and minimum supported version. This check is read-only and transmits <strong>no</strong> user identifiers, IP logs by the app, hardware serials, or image data.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold uppercase text-zinc-900 mb-2">3. Local Hardware Diagnostics &amp; Preferences</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            The Hardware Advisor probes your CPU, RAM, GPU model, and VRAM strictly on your local machine to recommend safe tile settings and prevent Out-Of-Memory crashes. Preferences such as your custom export directory and onboarding completion flag are saved locally on your device (<code class="font-mono text-zinc-800">localStorage</code>) and never leave your computer.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold uppercase text-zinc-900 mb-2">4. Website &amp; External Links</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            The <code class="font-mono text-zinc-800">ivini.tharuux.lk</code> website does not run advertising trackers, behavioral profiling, or invasive cookies. External links to GitHub Releases (<code class="font-mono text-zinc-800">github.com/THARUUX/ivini</code>) and <code class="font-mono text-zinc-800">tharuux.lk</code> are governed by their respective privacy policies.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold uppercase text-zinc-900 mb-2">5. Policy Updates &amp; Contact</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            We may update this Privacy Policy alongside future releases. For questions or security inquiries, contact THARUUX via <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-semibold hover:underline">tharuux.lk</a> or the <a href="https://github.com/THARUUX/ivini" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-semibold hover:underline">IVINI GitHub repository</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-black/10 py-8 px-6 md:px-12 text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
+      <span>© 2026 IVINI Studio · Built by THARUUX</span>
+      <a href="/" class="text-emerald-600 font-semibold hover:underline">Return to ivini.tharuux.lk</a>
+    </footer>
+  </body>
+</html>

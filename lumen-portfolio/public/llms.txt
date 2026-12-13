@@ -1,0 +1,24 @@
+# IVINI Studio
+
+> IVINI Studio is a lightweight, local-first desktop AI image upscaler and neural canvas expander for Linux, Windows, and macOS, built by THARUUX with Tauri v2, NCNN Vulkan, and LaMa ONNX.
+
+- Canonical URL: https://ivini.tharuux.lk/
+- Privacy Policy: https://ivini.tharuux.lk/privacy.html
+- Source Code & Releases: https://github.com/THARUUX/ivini
+- Creator: THARUUX (https://tharuux.lk)
+- Current Version: 1.1.0 (Free desktop release)
+
+## Core Capabilities
+- **2x, 4x, and 2-Pass 8x AI Upscaling**: Uses native `upscayl-bin` via NCNN Vulkan with 200px tile partitioning so even 2 GB VRAM GPUs upscale without Out-Of-Memory (OOM) crashes.
+- **Supported Upscale Models**: UltraSharp 4x, Real-ESRGAN Standard, Remacri Detail, Digital Art & Anime, and Lite Turbo.
+- **Neural Canvas Expansion (Outpainting)**: Uses LaMa FP32 ONNX (`512x512` inference with Gaussian edge feathering) and aspect presets (`1:1`, `16:9`, `4:3`, `9:16`, or custom).
+- **Drag-and-Drop Bulk Queue & Inspection**: Drag single or multiple images, preview items one by one, compare with a split slider or 2.5x dual-pane optical loupe, and export to custom folders.
+- **Live Machine Hardware Advisor**: Probes CPU, RAM, GPU, and VRAM locally on Linux, Windows, and macOS to auto-select safe profiles (Tier 1–3).
+
+## Downloads
+- **Linux (.deb)**: https://ivini.tharuux.lk/downloads/IVINI_1.1.0_amd64.deb (1.54 MB)
+- **Linux (AppImage, 79.5 MB), Windows (NSIS .exe / .msi, ~2–4 MB), macOS (Universal .dmg, ~4–8 MB)**: https://github.com/THARUUX/ivini/releases/latest
+
+## Privacy & Security Architecture
+- **100% Local Image Processing**: Images never leave the user's device; zero cloud uploads, zero watermarks, and zero external image APIs.
+- **Signed Release Verification**: On startup, the desktop app verifies an Ed25519-signed JSON manifest (`https://ivini.tharuux.lk/ivini-gate.json`) to check release integrity and minimum supported version. No personal data, telemetry, or images are transmitted.

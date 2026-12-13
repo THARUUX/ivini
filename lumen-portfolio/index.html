@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IVINI Studio | Free Local AI Image Upscaler &amp; Neural Expander (Linux, Windows, macOS)</title>
+  <meta name="description"
+    content="IVINI Studio is a fast, 100% local AI image upscaler (2x–8x NCNN Vulkan) and neural canvas expander (LaMa ONNX) for Linux, Windows, and macOS. Zero cloud uploads, safe 200px GPU tiling, and drag-and-drop batch processing." />
+  <meta name="keywords"
+    content="IVINI Studio, AI image upscaler, local AI upscaler, NCNN Vulkan upscaler, UltraSharp 4x, Real-ESRGAN desktop app, LaMa outpainting, offline photo enhancer, Linux Windows macOS image upscaler, THARUUX" />
+  <meta name="author" content="THARUUX" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="canonical" href="https://ivini.tharuux.lk/" />
+  <link rel="icon" type="image/png" href="/ivini-icon.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IVINI Studio" />
+  <meta property="og:url" content="https://ivini.tharuux.lk/" />
+  <meta property="og:title" content="IVINI Studio | Local AI Image Upscaler &amp; Neural Canvas Expander" />
+  <meta property="og:description"
+    content="Upscale images 2x–8x locally with NCNN Vulkan and expand canvas boundaries with LaMa ONNX on Linux, Windows, and macOS. Zero cloud uploads." />
+  <meta property="og:image" content="https://ivini.tharuux.lk/samples/bmw-4x.webp" />
+  <meta property="og:image:alt" content="IVINI Studio 4x AI upscaled sample output" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IVINI Studio | Local AI Image Upscaler &amp; Neural Expander" />
+  <meta name="twitter:description"
+    content="Free cross-platform desktop AI upscaler (2x–8x) &amp; outpainter built with Tauri v2, NCNN Vulkan, and LaMa ONNX." />
+  <meta name="twitter:image" content="https://ivini.tharuux.lk/samples/bmw-4x.webp" />
+
+  <!-- Structured Data (SEO + AEO + GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ivini.tharuux.lk/#website",
+        "url": "https://ivini.tharuux.lk/",
+        "name": "IVINI Studio",
+        "description": "Official home and release hub for IVINI Studio — local AI image upscaling and neural outpainting.",
+        "publisher": { "@id": "https://ivini.tharuux.lk/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://ivini.tharuux.lk/#organization",
+        "name": "THARUUX",
+        "url": "https://tharuux.lk",
+        "sameAs": [
+          "https://github.com/THARUUX",
+          "https://github.com/THARUUX/ivini"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ivini.tharuux.lk/#software",
+        "name": "IVINI Studio",
+        "operatingSystem": "Linux, Windows 10, Windows 11, macOS",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.1.0",
+        "url": "https://ivini.tharuux.lk/",
+        "downloadUrl": "https://ivini.tharuux.lk/#download",
+        "screenshot": "https://ivini.tharuux.lk/samples/bmw-4x.webp",
+        "author": { "@id": "https://ivini.tharuux.lk/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "2x, 4x, and 2-pass 8x NCNN Vulkan AI super-resolution",
+          "LaMa FP32 ONNX neural canvas outpainting",
+          "Drag-and-drop Bulk Queue with one-by-one preview",
+          "Split slider and 2.5x dual-pane inspection loupe",
+          "Live cross-platform CPU, RAM, GPU, and VRAM hardware advisor"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ivini.tharuux.lk/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is IVINI Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IVINI Studio is a lightweight, cross-platform desktop app built with Tauri v2, Rust, and React for 2x to 8x local AI image upscaling (NCNN Vulkan) and edge-feathered canvas expansion (LaMa ONNX) on Linux, Windows, and macOS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does IVINI Studio upload my images to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every upscale and outpaint operation runs 100% locally on your machine's GPU and CPU. Images never leave your device, and there are zero cloud watermarks or upload limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does IVINI avoid GPU Out-Of-Memory crashes on 2 GB VRAM cards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IVINI Studio probes your machine's GPU and VRAM at startup and uses 200px NCNN Vulkan tile partitioning (Tier 1), processing images in memory-safe tiles so even entry-level 2 GB GPUs upscale cleanly without OOM crashes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the desktop app verify a security key with ivini.tharuux.lk?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On startup, IVINI Studio checks an Ed25519-signed manifest at ivini.tharuux.lk to confirm release authenticity and minimum version support. No personal files, hardware serials, or user images are transmitted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is IVINI Studio free to download and use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. IVINI Studio v1.1.0 is free for Linux (.deb 1.54 MB and AppImage 79.5 MB), Windows (.exe / .msi), and macOS (Universal .dmg)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'Venus Rising';
+      src: url('/fonts/venus_rising.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #10b981;
+      border-radius: 3px;
+    }
+
+    /* Thin grid lines */
+    .grid-lines {
+      background-image: linear-gradient(to right,
+          rgba(0, 0, 0, 0.045) 1px,
+          transparent 1px);
+      background-size: 25% 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    .font-venus {
+      font-family: 'Venus Rising', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    h3,
+    h4 {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'Space Grotesk', monospace;
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen overflow-x-hidden selection:bg-emerald-500 selection:text-white relative text-zinc-900 bg-zinc-50">
+  <!-- Background Grid Lines -->
+  <div class="fixed grid-lines pointer-events-none z-0 top-0 right-0 bottom-0 left-0 overflow-hidden">
+    <svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="emeraldGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color: rgba(16, 185, 129, 0); stop-opacity: 0"></stop>
+          <stop offset="50%" style="stop-color: rgba(16, 185, 129, 0.45); stop-opacity: 1"></stop>
+          <stop offset="100%" style="stop-color: rgba(16, 185, 129, 0); stop-opacity: 0"></stop>
+        </linearGradient>
+        <linearGradient id="emeraldGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color: rgba(16, 185, 129, 0); stop-opacity: 0"></stop>
+          <stop offset="50%" style="stop-color: rgba(16, 185, 129, 0.45); stop-opacity: 1"></stop>
+          <stop offset="100%" style="stop-color: rgba(16, 185, 129, 0); stop-opacity: 0"></stop>
+        </linearGradient>
+      </defs>
+
+      <line x1="-200" y1="25%" x2="0" y2="25%" stroke="url(#emeraldGradient1)" stroke-width="1">
+        <animate attributeName="x1" values="-200;100%" dur="15s" repeatCount="indefinite"></animate>
+        <animate attributeName="x2" values="0;120%" dur="15s" repeatCount="indefinite"></animate>
+      </line>
+
+      <line x1="75%" y1="-200" x2="75%" y2="0" stroke="url(#emeraldGradient2)" stroke-width="1">
+        <animate attributeName="y1" values="-200;100%" dur="12s" repeatCount="indefinite"></animate>
+        <animate attributeName="y2" values="0;120%" dur="12s" repeatCount="indefinite"></animate>
+      </line>
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <nav
+    class="flex md:px-12 z-50 border-b pt-4 pr-6 pb-4 pl-6 relative items-center justify-between border-black/5 bg-zinc-50/85 backdrop-blur-md sticky top-0">
+    <a href="#top" class="inline-flex items-center gap-3 font-bold tracking-tighter text-2xl">
+      <img src="/ivini-logo.png" alt="IVINI" class="h-6 w-auto object-contain" />
+      <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 border border-black/10 text-zinc-500">
+        v1.1.0
+      </span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+      <a href="#samples" class="hover:text-emerald-600 transition-colors">Samples</a>
+      <a href="#pipeline" class="hover:text-emerald-600 transition-colors">Engine</a>
+      <a href="#models" class="hover:text-emerald-600 transition-colors">Models</a>
+      <a href="#download" class="hover:text-emerald-600 transition-colors">Download</a>
+      <a href="#faq" class="hover:text-emerald-600 transition-colors">FAQ</a>
+      <a href="/privacy.html" class="hover:text-emerald-600 transition-colors">Privacy</a>
+    </div>
+
+    <div class="flex items-center gap-3 relative">
+      <a href="#sponsor"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 border text-xs font-semibold uppercase tracking-wider transition duration-300 border-black/10 hover:border-emerald-600/50 hover:text-emerald-600 bg-white/70">
+        <i data-lucide="heart" class="w-3.5 h-3.5 text-emerald-600"></i>
+        Sponsor
+      </a>
+
+      <a href="#download"
+        class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider transition duration-300 bg-zinc-900 text-white hover:bg-emerald-600">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        Download
+      </a>
+
+      <button type="button" id="nav-toggle-btn"
+        onclick="document.getElementById('nav-dropdown').classList.toggle('hidden')"
+        class="lg:hidden flex items-center gap-2 px-3 py-2 border transition duration-300 bg-transparent border-black/10 hover:bg-black/5">
+        <i data-lucide="menu" class="w-4 h-4 stroke-[1.5] text-black"></i>
+      </button>
+
+      <div id="nav-dropdown"
+        class="hidden absolute right-0 top-full mt-2 w-56 border shadow-2xl py-2 z-50 backdrop-blur-xl bg-white border-black/5">
+        <a href="#samples"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">Samples</a>
+        <a href="#pipeline"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">Neural
+          Engine</a>
+        <a href="#models"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">AI
+          Models</a>
+        <a href="#download"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">Download
+          App</a>
+        <a href="#faq"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">FAQ</a>
+        <a href="/privacy.html"
+          class="block px-6 py-3 text-sm font-medium border-b text-black/70 hover:bg-black/5 border-black/5 hover:text-emerald-600">Privacy
+          Policy</a>
+        <a href="#sponsor"
+          class="block px-6 py-3 text-sm font-medium text-black/70 hover:bg-black/5 hover:text-emerald-600">Sponsor
+          THARUUX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Wrapper -->
+  <main id="top" class="z-10 relative space-y-24 md:space-y-40">
+    <!-- Hero Section -->
+    <section
+      class="md:pt-20 md:pb-24 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-10 border-b pt-14 pr-6 pb-16 pl-6 relative border-black/10">
+      <!-- Left Col -->
+      <div class="col-span-1 md:col-span-2 flex flex-col z-20 h-full relative justify-between">
+        <div class="mb-12">
+          <p class="text-[10px] uppercase md:text-xs font-semibold tracking-widest mb-3 text-emerald-600">
+            Cross-Platform · Zero Cloud Bloat
+          </p>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-none mb-5 tracking-[1em] text-zinc-900">
+            IVINI
+          </h1>
+          <p class="text-sm text-zinc-500 leading-relaxed max-w-md mb-6">
+            Ultra-fast local AI Super-Resolution &amp; Neural Outpainting for Linux, Windows, and macOS — powered by
+            NCNN Vulkan and LaMa ONNX.
+          </p>
+          <div class="h-px w-full bg-gradient-to-r to-transparent my-6 from-black/20"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-10">
+          <div class="group">
+            <span class="iconify text-3xl mb-3 group-hover:text-emerald-600 transition-colors text-zinc-800 block"
+              data-icon="solar:scaling-bold-duotone"></span>
+            <h3 class="text-sm font-semibold leading-tight mb-2">2x–8x NCNN<br />Super-Resolution</h3>
+            <div class="w-4 h-0.5 group-hover:w-8 transition-all bg-emerald-500"></div>
+          </div>
+          <div class="group">
+            <span class="iconify text-3xl mb-3 group-hover:text-emerald-600 transition-colors text-zinc-800 block"
+              data-icon="solar:gallery-wide-bold-duotone"></span>
+            <h3 class="leading-tight text-sm font-semibold mb-2">LaMa Neural<br />Outpainting</h3>
+            <div class="w-4 h-0.5 group-hover:w-8 transition-all bg-emerald-500"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 mt-auto text-xs font-semibold tracking-wide text-zinc-700">
+          <a href="#download" class="flex items-center gap-2 transition-colors hover:text-emerald-600">
+            Download v1.1.0
+            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </a>
+          <a href="#samples" class="flex items-center gap-2 transition-colors hover:text-emerald-600">
+            View Real Samples
+            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Col -->
+      <div class="col-span-1 flex flex-col md:items-end z-20 md:pt-0 h-full pt-8 relative items-start justify-between">
+        <div class="md:text-right">
+          <p class="text-[10px] uppercase font-semibold text-zinc-400 tracking-widest mb-1">
+            Max AI Upscale Pass
+          </p>
+          <span class="font-venus text-5xl md:text-7xl font-bold text-zinc-900">8X</span>
+        </div>
+
+        <div class="md:text-right mt-8 md:mt-auto space-y-1.5">
+          <p class="text-[10px] font-mono uppercase tracking-widest text-emerald-600 font-bold">
+            0% OOM Risk · 200px Tiling
+          </p>
+          <p class="text-xs text-zinc-500">
+            Auto-adapts to your machine's GPU &amp; VRAM<br />
+            Linux · Windows · macOS
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Raw vs 4x Upscaled Samples Comparison Section -->
+    <section id="samples" class="border-t border-b border-black/10 bg-white">
+      <div
+        class="px-6 md:px-12 py-14 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-2">
+            Real Output Showcase · Unedited
+          </p>
+          <h2 class="text-3xl md:text-5xl font-bold uppercase text-zinc-900">
+            Raw vs 4x Upscaled
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-sample-id="bmw"
+            class="sample-switch-btn px-4 py-2 border text-xs font-semibold uppercase tracking-wider transition-colors bg-zinc-900 text-white border-zinc-900">
+            Sample 01 · BMW (4x)
+          </button>
+          <button type="button" data-sample-id="portrait"
+            class="sample-switch-btn px-4 py-2 border text-xs font-semibold uppercase tracking-wider transition-colors bg-white text-zinc-700 border-black/15 hover:border-emerald-600">
+            Sample 02 · Portrait (4x)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-black/10">
+        <!-- Interactive Comparison Slider -->
+        <div class="lg:col-span-7 p-6 md:p-10 bg-zinc-950 flex flex-col gap-4">
+          <div id="sample-compare-box"
+            class="relative w-full h-[460px] md:h-[540px] overflow-hidden select-none bg-zinc-900 border border-white/10 cursor-ew-resize">
+            <!-- 4x Upscaled (Right) -->
+            <img id="sample-upscaled-img" src="/samples/bmw-4x.webp" alt="4x Upscaled Output"
+              class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <!-- Raw Original (Left Clipped) -->
+            <div id="sample-raw-clip" class="absolute inset-0 overflow-hidden pointer-events-none"
+              style="clip-path: inset(0 50% 0 0)">
+              <img id="sample-raw-img" src="/samples/bmw-raw.webp" alt="Raw Original Input"
+                class="absolute inset-0 w-full h-full object-cover" />
+            </div>
+
+            <!-- Divider Handle -->
+            <div id="sample-slider-line" class="absolute top-0 bottom-0 w-0.5 bg-emerald-400 z-20 pointer-events-none"
+              style="left: 50%">
+              <div
+                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-emerald-500 text-zinc-950 shadow-lg flex items-center justify-center border-2 border-white">
+                <i data-lucide="chevrons-left-right" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <!-- Labels -->
+            <div
+              class="absolute top-4 left-4 z-10 px-3 py-1 bg-black/75 text-white text-[11px] font-mono uppercase tracking-wider border border-white/10 pointer-events-none">
+              Raw Input
+            </div>
+            <div
+              class="absolute top-4 right-4 z-10 px-3 py-1 bg-emerald-500 text-zinc-950 text-[11px] font-mono font-bold uppercase tracking-wider pointer-events-none">
+              4x Upscaled
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-zinc-400 font-mono">
+            <span id="sample-caption">BMW.jpeg (735×1236) → BMW_4x.png (2940×4944)</span>
+            <span>Drag slider to compare</span>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Raw vs Upscaled Cards -->
+        <div class="lg:col-span-5 p-6 md:p-10 flex flex-col justify-between bg-zinc-50 gap-6">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 block mb-2">
+              Side-by-Side Verification
+            </span>
+            <h3 class="text-2xl font-bold text-zinc-900 mb-3">
+              Zero Hallucinations. Pure Detail.
+            </h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">
+              Both samples below come directly from the <code class="font-mono text-zinc-800">samples/</code> folder —
+              processed locally via IVINI's NCNN Vulkan engine without cloud APIs.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white border border-black/10 p-3">
+              <div class="h-44 bg-zinc-900 overflow-hidden mb-2">
+                <img id="sample-thumb-raw" src="/samples/bmw-raw.webp" alt="Raw thumbnail"
+                  class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-zinc-900">Raw Original</p>
+              <p id="sample-raw-dims" class="text-[11px] font-mono text-zinc-500">735 × 1236 px</p>
+            </div>
+            <div class="bg-white border border-emerald-500/40 p-3">
+              <div class="h-44 bg-zinc-900 overflow-hidden mb-2">
+                <img id="sample-thumb-4x" src="/samples/bmw-4x.webp" alt="4x Upscaled thumbnail"
+                  class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-emerald-700">IVINI 4x Upscaled</p>
+              <p id="sample-4x-dims" class="text-[11px] font-mono text-zinc-500">2940 × 4944 px</p>
+            </div>
+          </div>
+
+          <a href="#download"
+            class="w-full py-3.5 px-6 bg-zinc-900 hover:bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+            Try With Your Own Images
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Engine Pipeline Section -->
+    <section id="pipeline" class="relative border-t border-b border-black/10 bg-white">
+      <div class="absolute top-0 left-0 md:left-1/4 flex z-20 border-b border-r border-black/10">
+        <button type="button" id="tab-ncnn"
+          class="text-sm font-semibold border-r pt-3 pr-8 pb-3 pl-8 backdrop-blur-sm bg-white/85 border-black/10 text-zinc-900">
+          NCNN Vulkan
+        </button>
+        <button type="button" id="tab-lama"
+          class="transition-colors text-sm font-semibold pt-3 pr-8 pb-3 pl-8 hover:text-black text-black/50 bg-white/50">
+          LaMa Inpaint
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Left Content -->
+        <div
+          class="md:p-12 md:pt-28 flex flex-col border-black/10 border-r pt-24 pr-6 pb-8 pl-6 relative justify-center">
+          <h2 class="md:text-5xl uppercase text-4xl font-bold mb-8 text-zinc-900">
+            Engine
+          </h2>
+
+          <div class="mb-10">
+            <h4 id="pipeline-title" class="text-xl font-semibold mb-2">NCNN Vulkan Engine</h4>
+            <h5 id="pipeline-subtitle" class="text-lg text-black/70 mb-4">Zero-Python Super-Resolution</h5>
+            <p id="pipeline-desc" class="leading-relaxed text-sm text-zinc-500 max-w-sm">
+              Powered by native upscayl-bin with 200px safe tile partitioning and real per-tile progress streaming —
+              delivering fast 2x, 4x, and double-pass 8x upscaling without PyTorch bloat.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-8 pt-8 border-t border-black/10">
+            <div>
+              <p id="stat-1-label" class="text-[10px] font-bold uppercase mb-1 text-emerald-600">Tile Size</p>
+              <p id="stat-1-val" class="text-2xl font-bold font-mono">200px</p>
+            </div>
+            <div>
+              <p id="stat-2-label" class="text-[10px] font-bold uppercase mb-1 text-emerald-600">Scale</p>
+              <p id="stat-2-val" class="text-2xl font-bold font-mono">2x–8x</p>
+            </div>
+            <div>
+              <p id="stat-3-label" class="text-[10px] font-bold uppercase mb-1 text-emerald-600">Min VRAM</p>
+              <p id="stat-3-val" class="text-2xl font-bold font-mono">200 MB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="relative h-[460px] md:h-auto overflow-hidden bg-zinc-950 flex items-center justify-center p-8">
+          <img src="/generated/pipeline-engine.jpg" alt="Hardware accelerated neural pipeline"
+            class="absolute inset-0 w-full h-full object-cover opacity-55" />
+          <div class="relative z-10 max-w-sm p-6 backdrop-blur-xl bg-black/75 border border-white/15 text-white">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 block mb-2">
+              Live Machine Diagnostics
+            </span>
+            <p class="text-sm font-semibold mb-2">
+              Dynamic CPU, RAM &amp; GPU Probing
+            </p>
+            <p class="text-xs text-zinc-300 leading-relaxed">
+              Automatically detects your machine's GPU &amp; VRAM across Linux, Windows, and macOS — assigning optimal
+              tile sizing before a single pixel renders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neural Models Grid -->
+    <section id="models" class="border-t border-b border-black/10 bg-white">
+      <div
+        class="px-6 md:px-12 py-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-black/10">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-2">
+            Bundled &amp; Supported Weights
+          </p>
+          <h2 class="text-3xl md:text-5xl font-bold uppercase text-zinc-900">
+            AI Models
+          </h2>
+        </div>
+        <a href="#download"
+          class="px-6 py-3 border text-sm font-medium transition-colors flex items-center gap-2 border-black/20 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 self-start sm:self-auto">
+          Download Studio
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-black/10">
+        <div class="group transition-colors hover:bg-black/5 p-8">
+          <div class="flex h-28 border-b mb-6 items-center justify-center border-black/10">
+            <span class="iconify text-5xl group-hover:scale-110 transition-transform duration-300 text-zinc-800"
+              data-icon="solar:stars-minimalistic-bold-duotone"></span>
+          </div>
+          <p class="text-[10px] font-bold uppercase mb-2 text-emerald-600">~450 MB VRAM · NCNN Vulkan</p>
+          <h3 class="text-xl font-semibold mb-3 text-zinc-900">UltraSharp 4x</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed mb-5">Flagship clarity, micro-texture recovery, and crisp edge
+            sharpness for photography.</p>
+          <div class="text-xs font-mono text-black/60">2x · 4x · 8x (2-Pass)</div>
+        </div>
+
+        <div class="group transition-colors hover:bg-black/5 p-8">
+          <div class="h-28 flex items-center justify-center border-b mb-6 border-black/10">
+            <span class="iconify text-5xl group-hover:scale-110 transition-transform duration-300 text-zinc-800"
+              data-icon="solar:camera-square-bold-duotone"></span>
+          </div>
+          <p class="text-[10px] font-bold uppercase mb-2 text-emerald-600">~400 MB VRAM · NCNN Vulkan</p>
+          <h3 class="text-xl font-semibold mb-3 text-zinc-900">Real-ESRGAN Standard</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed mb-5">Faithful general-purpose upscaler tuned for natural
+            photos and complex scenes.</p>
+          <div class="text-xs font-mono text-black/60">General · Photo · Balanced</div>
+        </div>
+
+        <div class="p-8 group transition-colors hover:bg-black/5">
+          <div class="h-28 flex items-center justify-center border-b mb-6 border-black/10">
+            <span class="iconify text-5xl group-hover:scale-110 transition-transform duration-300 text-zinc-800"
+              data-icon="solar:palette-round-bold-duotone"></span>
+          </div>
+          <p class="text-[10px] font-bold uppercase mb-2 text-emerald-600">350–480 MB VRAM · NCNN Vulkan</p>
+          <h3 class="text-xl font-semibold mb-3 text-zinc-900">Remacri &amp; Digital Art</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed mb-5">Preserves organic grain (Remacri) or delivers
+            artifact-free line-art &amp; anime colors.</p>
+          <div class="text-xs font-mono text-black/60">Detail · Illustration · De-noise</div>
+        </div>
+
+        <div class="p-8 group transition-colors hover:bg-black/5">
+          <div class="h-28 flex items-center justify-center border-b mb-6 border-black/10">
+            <span class="iconify text-5xl group-hover:scale-110 transition-transform duration-300 text-zinc-800"
+              data-icon="solar:bolt-circle-bold-duotone"></span>
+          </div>
+          <p class="text-[10px] font-bold uppercase mb-2 text-emerald-600">200 MB VRAM / ONNX CPU</p>
+          <h3 class="text-xl font-semibold mb-3 text-zinc-900">Lite Turbo &amp; LaMa</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed mb-5">Instant preview-speed upscaling paired with LaMa Fourier
+            Inpainting for edge uncropping.</p>
+          <div class="text-xs font-mono text-black/60">Ultra-Fast · Zero-OOM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-OS Download App Section -->
+    <section id="download" class="border-t border-b border-black/10 bg-white">
+      <div
+        class="px-6 md:px-12 py-14 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-2">
+            Lightweight Native Desktop Releases · Tauri v2
+          </p>
+          <h2 class="text-3xl md:text-5xl font-bold uppercase text-zinc-900">
+            Download App
+          </h2>
+        </div>
+        <p class="text-sm text-zinc-500 max-w-md leading-relaxed">
+          Size-optimized native installers for Linux, Windows, and macOS — drag-and-drop batch upscaling, live hardware
+          probing, and zero cloud lock-in.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-black/10">
+        <!-- OS 1: Linux -->
+        <div class="p-8 md:p-10 flex flex-col justify-between bg-zinc-950 text-white">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 border border-emerald-400/30 bg-emerald-500/15 text-emerald-400 text-[10px] font-mono uppercase tracking-widest">
+                Linux · x86_64
+              </span>
+              <span class="text-xs font-mono text-zinc-400">v1.1.0 · 1.54 MB (.deb)</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-3">
+              Linux (.deb &amp; AppImage)
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+              Compact package for Ubuntu, Debian, Mint, Pop!_OS, Fedora, and Arch. Direct <code
+                class="font-mono text-emerald-300">.deb</code> download hosted right here.
+            </p>
+
+            <ul class="space-y-2 text-xs text-zinc-400 border-t border-white/10 pt-4 mb-5">
+              <li class="flex items-center justify-between">
+                <span>Debian / Ubuntu (.deb)</span>
+                <span class="font-mono font-semibold text-emerald-400">1.54 MB</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Universal AppImage</span>
+                <span class="font-mono font-semibold text-zinc-200">79.5 MB</span>
+              </li>
+            </ul>
+
+            <div
+              class="p-3.5 border border-white/10 bg-white/5 font-mono text-xs text-zinc-300 mb-6 flex items-center justify-between gap-3">
+              <span class="truncate">sudo dpkg -i IVINI_1.1.0_amd64.deb</span>
+              <button type="button" data-copy-cmd="sudo dpkg -i IVINI_1.1.0_amd64.deb"
+                class="px-2.5 py-1 border border-white/20 hover:bg-emerald-500 hover:text-zinc-950 hover:border-emerald-500 transition-colors text-[10px] uppercase tracking-wider shrink-0">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="/downloads/IVINI_1.1.0_amd64.deb" download="IVINI_1.1.0_amd64.deb"
+              class="w-full py-3.5 px-6 bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download .deb (1.54 MB)
+            </a>
+            <a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 border border-white/15 hover:border-white/40 text-zinc-300 hover:text-white transition-colors font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2">
+              AppImage (79.5 MB) &amp; Source on GitHub
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- OS 2: Windows -->
+        <div class="p-8 md:p-10 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 border border-emerald-600/30 bg-emerald-500/10 text-emerald-700 text-[10px] font-mono uppercase tracking-widest">
+                Windows 10 / 11 · x64
+              </span>
+              <span class="text-xs font-mono text-zinc-400">v1.1.0 · ~2–4 MB</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-3 text-zinc-900">
+              Windows Installer
+            </h3>
+            <p class="text-sm text-zinc-500 leading-relaxed mb-6">
+              Lightweight NSIS (<code class="font-mono text-zinc-800">.exe</code>) &amp; MSI installer with native
+              WebView2 runtime, GPU probing, and Vulkan NCNN upscaling.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-zinc-600 border-t border-black/10 pt-5 mb-6">
+              <li class="flex items-center justify-between">
+                <span>Architecture</span>
+                <span class="font-mono font-semibold text-zinc-900">64-bit (x86_64)</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Package Format</span>
+                <span class="font-mono font-semibold text-zinc-900">NSIS .exe / .msi</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Installer Size</span>
+                <span class="font-mono font-semibold text-emerald-700">~2–4 MB (CI Release)</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 px-6 bg-zinc-900 hover:bg-emerald-600 text-white transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download for Windows (.exe)
+          </a>
+        </div>
+
+        <!-- OS 3: macOS -->
+        <div class="p-8 md:p-10 flex flex-col justify-between bg-zinc-50/70">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span
+                class="px-3 py-1 border border-black/15 text-zinc-700 text-[10px] font-mono uppercase tracking-widest">
+                macOS · Apple Silicon &amp; Intel
+              </span>
+              <span class="text-xs font-mono text-zinc-400">v1.1.0 · ~4–8 MB</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-3 text-zinc-900">
+              macOS Universal (.dmg)
+            </h3>
+            <p class="text-sm text-zinc-500 leading-relaxed mb-6">
+              Native Cocoa / WKWebView bundle with Metal-backed MoltenVK acceleration and Apple Silicon chip detection.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-zinc-600 border-t border-black/10 pt-5 mb-6">
+              <li class="flex items-center justify-between">
+                <span>Chips Supported</span>
+                <span class="font-mono font-semibold text-zinc-900">M1–M4 &amp; Intel x64</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Package Format</span>
+                <span class="font-mono font-semibold text-zinc-900">Universal .dmg</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Bundle Size</span>
+                <span class="font-mono font-semibold text-emerald-700">~4–8 MB (CI Release)</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://github.com/THARUUX/ivini/releases/latest" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 px-6 border border-black/20 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 text-zinc-900">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download for macOS (.dmg)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Section -->
+    <section id="sponsor" class="border-t border-b border-black/10 bg-zinc-50">
+      <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-black/10">
+        <!-- Left: Featured Sponsor Card -->
+        <div
+          class="group relative min-h-[520px] flex flex-col justify-between p-8 md:p-12 overflow-hidden bg-zinc-900 text-white">
+          <div class="bg-gradient-to-t to-zinc-950/60 via-zinc-950/75 from-zinc-950 absolute inset-0"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span
+              class="px-3 py-1 border text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border-emerald-400/30 bg-emerald-500/15 text-emerald-400">
+              Sponsor Development
+            </span>
+            <span class="text-xs font-mono tracking-tight text-white/60">THARUUX STUDIO</span>
+          </div>
+
+          <div class="relative z-10 my-auto py-8">
+            <h2 class="md:text-5xl uppercase text-3xl font-bold mb-5 text-white">
+              Back IVINI
+            </h2>
+            <p class="leading-relaxed text-sm md:text-base text-zinc-300 max-w-md mb-8">
+              Keep IVINI fast, private, and free of cloud watermarks. Sponsorship funds new NCNN/ONNX models and signed
+              multi-OS installers.
+            </p>
+
+            <div class="mb-6">
+              <p class="text-[10px] font-mono uppercase tracking-widest text-zinc-400 mb-3">
+                Select a Sponsorship Tier
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-sponsor-tier="Supporter ($5/mo)"
+                  class="px-4 py-2 border text-xs font-semibold transition-colors bg-zinc-900 text-white border-zinc-900">
+                  $5 · Coffee
+                </button>
+                <button type="button" data-sponsor-tier="Studio Patron ($15/mo)"
+                  class="px-4 py-2 border text-xs font-semibold transition-colors bg-white text-zinc-900 border-black/10 hover:border-emerald-500">
+                  $15 · Studio Patron
+                </button>
+                <button type="button" data-sponsor-tier="Hardware Backer ($50)"
+                  class="px-4 py-2 border text-xs font-semibold transition-colors bg-white text-zinc-900 border-black/10 hover:border-emerald-500">
+                  $50 · Backer
+                </button>
+              </div>
+              <p id="sponsor-tier-status" class="text-xs font-mono text-emerald-400 mt-3">
+                Selected: Supporter ($5/mo) — Thank you for backing IVINI Studio.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap gap-4">
+            <a href="https://github.com/sponsors/THARUUX" target="_blank" rel="noopener noreferrer"
+              class="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase tracking-widest transition-colors flex items-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              Sponsor on GitHub
+            </a>
+            <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer"
+              class="px-6 py-3.5 border border-white/25 hover:bg-white hover:text-zinc-950 text-white font-semibold text-xs uppercase tracking-widest transition-colors flex items-center gap-2">
+              Contact THARUUX
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Why Sponsor -->
+        <div class="flex flex-col h-full bg-white">
+          <div class="p-8 md:p-10 border-b flex items-center justify-between border-black/10">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-bold uppercase mb-1 text-zinc-900">Support</h2>
+              <p class="text-xs uppercase tracking-widest text-black/40">Why Sponsors Matter</p>
+            </div>
+            <a href="https://github.com/THARUUX/ivini" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-2.5 border text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 border-black/10 hover:bg-emerald-600 hover:text-white hover:border-emerald-600">
+              Star Repo
+              <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="flex-1 divide-y divide-black/10">
+            <div class="group p-8 transition-colors relative overflow-hidden hover:bg-black/5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600">01 · Independence</span>
+              </div>
+              <h4 class="text-xl font-semibold mb-1 text-black/90">No Cloud Tax. 100% Local.</h4>
+              <p class="text-sm text-black/50">Every pixel renders on your machine — your GPU, your storage, zero API
+                paywalls.</p>
+            </div>
+
+            <div class="group p-8 transition-colors relative overflow-hidden hover:bg-black/5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600">02 ·
+                  Cross-Platform</span>
+              </div>
+              <h4 class="text-xl font-semibold mb-1 text-black/90">Linux, Windows &amp; macOS</h4>
+              <p class="text-sm text-black/50">Funding supports signed Windows/macOS releases and upcoming Pro Studio
+                tools.</p>
+            </div>
+
+            <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer"
+              class="group block p-8 transition-colors hover:bg-black/5">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600">03 · Studio</span>
+              </div>
+              <h4 class="text-xl font-semibold mb-1 group-hover:text-emerald-600 transition-colors text-black/90">
+                Designed &amp; Developed by THARUUX
+              </h4>
+              <p class="text-sm text-black/50">Explore more tools and engineering craft at tharuux.lk.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Privacy Policy Summary (AEO + GEO) -->
+    <section id="faq" class="border-b border-black/10 bg-white">
+      <div class="px-6 md:px-12 py-14 border-b border-black/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-2">
+            Answers &amp; Transparency
+          </p>
+          <h2 class="text-3xl md:text-5xl font-bold uppercase text-zinc-900">
+            FAQ &amp; Privacy
+          </h2>
+        </div>
+        <a href="/privacy.html"
+          class="px-5 py-2.5 border text-xs font-bold uppercase tracking-wider border-black/15 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors self-start md:self-auto">
+          Read Full Privacy Policy
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/10">
+        <div class="divide-y divide-black/10">
+          <article class="p-8 md:p-10">
+            <h3 class="text-base font-bold text-zinc-900 mb-2">What is IVINI Studio?</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              IVINI Studio is a lightweight, cross-platform desktop app built with Tauri v2, Rust, and React for 2x to 8x local AI image upscaling (NCNN Vulkan) and edge-feathered canvas expansion (LaMa ONNX) on Linux, Windows, and macOS.
+            </p>
+          </article>
+          <article class="p-8 md:p-10">
+            <h3 class="text-base font-bold text-zinc-900 mb-2">Does IVINI Studio upload my images to the cloud?</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              No. Every upscale and outpaint operation runs 100% locally on your machine's GPU and CPU. Images never leave your device, and there are zero cloud watermarks or upload limits.
+            </p>
+          </article>
+          <article class="p-8 md:p-10">
+            <h3 class="text-base font-bold text-zinc-900 mb-2">How does IVINI avoid GPU Out-Of-Memory crashes on 2 GB VRAM cards?</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              IVINI Studio probes your machine's GPU and VRAM at startup and uses 200px NCNN Vulkan tile partitioning (Tier 1), processing images in memory-safe tiles so even entry-level 2 GB GPUs upscale cleanly without OOM crashes.
+            </p>
+          </article>
+        </div>
+
+        <div id="privacy" class="divide-y divide-black/10 bg-zinc-50/60">
+          <article class="p-8 md:p-10">
+            <h3 class="text-base font-bold text-zinc-900 mb-2">Why does the desktop app verify a security key with ivini.tharuux.lk?</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              On startup, IVINI Studio checks an Ed25519-signed manifest at <code class="font-mono text-zinc-800">ivini.tharuux.lk</code> to confirm release authenticity and minimum version support. No personal files, hardware serials, or user images are transmitted.
+            </p>
+          </article>
+          <article class="p-8 md:p-10">
+            <h3 class="text-base font-bold text-zinc-900 mb-2">Is IVINI Studio free to download and use?</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Yes. IVINI Studio v1.1.0 is free for Linux (.deb 1.54 MB and AppImage 79.5 MB), Windows (.exe / .msi), and macOS (Universal .dmg).
+            </p>
+          </article>
+          <article class="p-8 md:p-10">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 block mb-2">Privacy Summary</span>
+            <h3 class="text-base font-bold text-zinc-900 mb-2">Zero Tracking. Local Preferences Only.</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+              Your export folder settings stay on your device, and this website uses no ad trackers. Read the complete terms in our standalone policy.
+            </p>
+            <a href="/privacy.html" class="text-xs font-bold uppercase tracking-wider text-emerald-600 hover:underline inline-flex items-center gap-1">
+              Open Privacy Policy (/privacy.html)
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="contact" class="overflow-hidden pt-20 pb-10 relative border-t border-black/10 bg-zinc-50">
+      <div
+        class="md:px-12 flex flex-col md:flex-row z-10 mb-12 pr-6 pl-6 relative gap-8 items-start md:items-end justify-between">
+        <div class="flex items-center gap-6">
+          <div class="w-11 h-11 rounded-full border flex items-center justify-center border-zinc-900 bg-zinc-900 p-2">
+            <img src="/ivini-icon.png" alt="IVINI Icon" class="w-full h-full object-contain" />
+          </div>
+          <span class="font-venus text-sm tracking-widest text-zinc-800">IVINI STUDIO</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <p class="text-xs font-semibold text-zinc-600">
+            Built by
+            <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer"
+              class="text-emerald-600 hover:underline">
+              THARUUX
+            </a>
+          </p>
+          <a href="https://github.com/THARUUX/ivini" target="_blank" rel="noopener noreferrer" aria-label="IVINI GitHub"
+            class="w-9 h-9 rounded-full flex items-center justify-center transition-colors bg-black/5 hover:bg-black hover:text-white">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="https://tharuux.lk" target="_blank" rel="noopener noreferrer" aria-label="THARUUX Website"
+            class="w-9 h-9 rounded-full flex items-center justify-center transition-colors bg-black/5 hover:bg-emerald-600 hover:text-white">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="md:px-12 border-t pt-8 pr-6 pl-6 border-black/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 IVINI Studio · ivini.tharuux.lk</p>
+        <div class="flex items-center gap-6">
+          <a href="#samples" class="hover:text-emerald-600 transition-colors">Samples</a>
+          <a href="#download" class="hover:text-emerald-600 transition-colors">Download</a>
+          <a href="#faq" class="hover:text-emerald-600 transition-colors">FAQ</a>
+          <a href="/privacy.html" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
+          <a href="#sponsor" class="hover:text-emerald-600 transition-colors">Sponsor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
